@@ -1,0 +1,63 @@
+---
+import Footer from "../components/Footer.astro";
+---
+
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>About Arlene Garcia</title>
+		<link rel="icon" type="image/png" href="/images/favicon.png" />
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<header>
+			<div><span>Arlene Garcia</span></div>
+			<nav aria-label="Main navigation">
+				<a href="/">Home</a>
+				<a href="/about/">About</a>
+				<button id="theme-toggle" aria-label="Toggle theme" hidden>Toggle Theme</button>
+			</nav>
+		</header>
+		<main>
+			<section>
+				<h1>About Me</h1>
+				<picture>
+					<source srcset="/images/profile.jpg" type="image/jpeg" />
+					<img src="/images/profile.jpg" alt="Profile Picture" />
+				</picture>
+			</section>
+			<section>
+				<h2>My Story</h2>
+				<p>
+					Hi, my name is <strong>Arlene Garcia</strong>. I am a Computer Science student at the
+					University of California, San Diego interested in <em>web development</em> and
+					<em>software engineering</em>.
+				</p>
+			</section>
+			<section>
+				<h2>Skills</h2>
+				<article>
+					<h3>Programming Languages</h3>
+					<ul>
+						<li>HTML <br /><progress value="80" max="100"></progress></li>
+						<li>CSS <br /><progress value="70" max="100"></progress></li>
+						<li>JavaScript <br /><progress value="60" max="100"></progress></li>
+					</ul>
+				</article>
+			</section>
+			<section>
+				<h2>Personal Interests</h2>
+				<ol>
+					<li><b>Singing:</b> I've been in choir for 8 years</li>
+					<li><b>Reading:</b> I love reading novels and my favorite series is <i>The Hunger Games</i></li>
+					<li><b>Playing Video Games:</b> Currently, I've been playing mostly Valorant and Minecraft.</li>
+				</ol>
+			</section>
+		</main>
+		<Footer />
+		<script src="/theme.js" defer is:inline></script>
+	</body>
+</html>

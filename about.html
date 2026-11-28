@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arlene Garcia's Portfolio</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div> <span>Arlene Garcia</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+            <a href="experiments.html">Experiments</a>
+            <button id="theme-toggle" aria-label="Toggle theme" hidden>Toggle Theme</button>
+            <script src="theme.js" defer></script>
+        </nav>
+    </header>
+    <main>
+        <section>
+        <h1>About Me</h1>
+        <picture>
+            <source srcset="images/profile.jpg" type="image/jpeg">
+            <img src="images/profile.jpg" alt="Profile Picture">
+        </picture>
+        </section>
+        <section>
+            <h2>My Story</h2>
+            <p>Hi, my name is <strong>Arlene Garcia</strong>. I am a Computer Science student at the University of California, San Diego interested in <em>web development</em> and <em>software engineering</em>.</p>
+        </section>
+        <section>
+            <h2>Skills</h2>
+            <article>
+                <h3>Programming Languages</h3>
+                <ul>
+                    <li>HTML <br><progress value="80" max="100"></progress></li>
+                    <li>CSS <br><progress value="70" max="100"></progress></li>
+                    <li>JavaScript <br><progress value="60" max="100"></progress></li>
+                </ul>
+            </article>
+        </section>
+        <section>
+            <h2>Personal Interests</h2>
+            <ol>
+                <li><b>Singing:</b> I've been in choir for 8 years</li>
+                <li><b>Reading:</b> I love reading novels and my favorite series is <i>The Hunger Games</i></li>
+                <li><b>Playing Video Games:</b> Currently, I've been playing mostly Valorant and Minecraft.</li>
+            </ol>
+        </section>
+    </main>
+    <footer>
+        <p>Thank you for stopping by!</p>
+        <svg width="100" height="100">
+            <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="lightgray"></circle>
+        </svg>
+        <section>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </section>
+        <section>
+            <h2>Links</h2>
+            <ul>
+                <li><a href="https://github.com/arlenecse">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/arlene-garcia-cs/">LinkedIn</a></li>
+            </ul>
+        </section>
+    </footer>
+    <noscript>
+        <p> This website works best with JavaScript enabled.</p>
+    </noscript>
+</body>
+</html>

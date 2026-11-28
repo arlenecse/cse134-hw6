@@ -1,0 +1,84 @@
+---
+import Footer from "../components/Footer.astro";
+---
+
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Arlene Garcia's Portfolio</title>
+		<link rel="icon" type="image/png" href="/images/favicon.png" />
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<header>
+			<div><span>Arlene Garcia</span></div>
+			<nav aria-label="Main navigation">
+				<a href="/">Home</a>
+				<a href="/about/">About</a>
+				<button id="theme-toggle" aria-label="Toggle theme" hidden>Toggle Theme</button>
+			</nav>
+		</header>
+		<main>
+			<section>
+				<picture>
+					<source srcset="/images/profile.jpg" type="image/jpeg" />
+					<img src="/images/profile.jpg" alt="Profile Picture" />
+				</picture>
+				<div>
+					<h1>Hi, I'm Arlene</h1>
+					<p>
+						Welcome to my portfolio website! I'm a passionate web developer and designer,
+						dedicated to creating engaging and user-friendly digital experiences. Explore my
+						projects, learn more about me, and feel free to reach out!
+					</p>
+					<a href="/about/" class="button">Learn more about me</a>
+					<a href="/about/" class="button">Contact Me</a>
+				</div>
+			</section>
+			<section>
+				<h2>Featured Projects</h2>
+				<div>
+					<article class="project1-preview">
+						<img src="/images/project1.jpg" alt="Project 1 Screenshot" width="200" height="200" />
+						<h3>Personal Study Session Tracker</h3>
+						<p>This is a simple study session tracker that helps me keep track of my study time and focus.</p>
+						<a href="/projects.html#project1">View Project</a>
+					</article>
+					<article class="project2-preview">
+						<img src="/images/project2.png" alt="Project 2 Screenshot" width="200" height="200" />
+						<h3>Recipe Card Manager</h3>
+						<p>
+							I worked on a project team to create a recipe card manager that allows me to store and organize
+							my favorite recipes.
+						</p>
+						<a href="/projects.html#project2">View Project</a>
+					</article>
+					<article class="project3-preview">
+						<img src="/images/project3.jpg" alt="Project 3 Screenshot" width="200" height="200" />
+						<h3>H&amp;M Recommendation System</h3>
+						<p>
+							I worked on a project team to create a recommendation system to predict what items users are
+							likely to purchase.
+						</p>
+						<a href="/projects.html#project3">View Project</a>
+					</article>
+				</div>
+				<a href="/projects.html" class="button">View All Projects</a>
+			</section>
+			<section>
+				<h2>Useless Facts</h2>
+				<button id="toggle-fact-details" type="button">Hide source details</button>
+				<useless-facts></useless-facts>
+				<noscript>
+					<p>Enable JavaScript to load live facts and use this widget.</p>
+				</noscript>
+			</section>
+		</main>
+		<Footer />
+		<script src="/theme.js" defer is:inline></script>
+		<script src="/custom.js" defer is:inline></script>
+	</body>
+</html>
