@@ -1,0 +1,60 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import projects from "../data/projects.json";
+
+const technologies = [...new Set(projects.flatMap((project) => project.technologies))].sort();
+---
+
+<SiteLayout title="Project Explorer | Arlene Garcia">
+	<section class="project-explorer">
+		<h1>Project Explorer</h1>
+		<p>Filter my portfolio projects by technology, then open a project without leaving this explorer.</p>
+
+		<div
+			id="project-explorer"
+			data-projects={JSON.stringify(projects)}
+		>
+			<form id="technology-filter-form" hidden>
+				<label for="technology-filter">Filter by technology</label>
+				<input
+					id="technology-filter"
+					name="technology"
+					type="text"
+					list="technology-options"
+					placeholder="For example, Python"
+					autocomplete="off"
+					required
+				/>
+				<datalist id="technology-options">
+					{technologies.map((technology) => <option value={technology} />)}
+				</datalist>
+				<button type="submit">Find projects</button>
+			</form>
+
+			<p id="explorer-status" role="status" aria-live="polite">
+				All projects are listed below. Enable JavaScript to filter them interactively.
+			</p>
+
+			<section aria-labelledby="explorer-results-heading">
+				<h2 id="explorer-results-heading">All projects</h2>
+				<div id="explorer-results" class="project-explorer-results">
+					{projects.map((project) => (
+						<article class="project-explorer-card">
+							<img src={project.image} alt={project.imageAlt} width="200" height="160" />
+							<h3>{project.title}</h3>
+							<p>{project.summary}</p>
+							<p><strong>Technologies:</strong> {project.technologies.join(", ")}</p>
+							<a href={`/projects/${project.slug}/`} data-project-slug={project.slug}>
+								View project details
+							</a>
+						</article>
+					))}
+				</div>
+			</section>
+		</div>
+		<noscript>
+			<p>JavaScript is required for filtering and in-page project views. You can still open each project using its link above.</p>
+		</noscript>
+	</section>
+	<script src="/project-explorer.js" defer is:inline></script>
+</SiteLayout>

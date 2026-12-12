@@ -1,0 +1,39 @@
+---
+import Footer from "../components/Footer.astro";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div><span>Arlene Garcia</span></div>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/project-explorer/">Project Explorer</a>
+        <a href="/contact/">Contact</a>
+        <button id="theme-toggle" aria-label="Toggle theme" hidden>
+          Toggle Theme
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+    <script src="/theme.js" defer is:inline></script>
+  </body>
+</html>

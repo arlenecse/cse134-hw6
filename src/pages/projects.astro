@@ -1,0 +1,24 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import projects from "../data/projects.json";
+---
+
+<SiteLayout title="Projects | Arlene Garcia">
+  <section>
+    <h1>My Projects</h1>
+    <p>Browse projects I have worked on.</p>
+  </section>
+
+  <section>
+    <div>
+      {projects.map((project) => (
+        <article>
+          <img src={project.image} alt={project.imageAlt} width="200" height="160" />
+          <h2>{project.title}</h2>
+          <p>{project.summary}</p>
+          <a href={`/projects/${project.slug}/`}>Read project details</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</SiteLayout>

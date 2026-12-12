@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "study-session-tracker",
+    "title": "Personal Study Session Tracker",
+    "summary": "A study session tracker for keeping track of study time and focus.",
+    "description": "A simple study session tracker that helps me keep track of my study time and focus.",
+    "image": "/images/project1.jpg",
+    "imageAlt": "Study Tracker screenshot",
+    "technologies": ["React", "TypeScript", "Supabase"],
+    "repository": "arlenecse/study-time",
+    "github": "https://github.com/arlenecse/study-time"
+  },
+  {
+    "slug": "recipe-card-manager",
+    "title": "Recipe Card Manager",
+    "summary": "A team project for storing and organizing favorite recipes.",
+    "description": "I worked on a project team to create a recipe card manager that allows users to store and organize their favorite recipes.",
+    "image": "/images/project2.png",
+    "imageAlt": "Recipe Card Manager screenshot",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "repository": "cse110-sp25-group8/final-project",
+    "github": "https://github.com/cse110-sp25-group8/final-project"
+  },
+  {
+    "slug": "hm-recommendation-system",
+    "title": "H&M Recommendation System",
+    "summary": "A team project that predicts items users are likely to purchase.",
+    "description": "I worked on a project team to create a recommendation system to predict what items users are likely to purchase.",
+    "image": "/images/project3.jpg",
+    "imageAlt": "H&M Recommendation System screenshot",
+    "technologies": ["Python", "Pandas", "scikit-learn"],
+    "repository": "arlenecse/Fashion-Forward",
+    "github": "https://github.com/arlenecse/Fashion-Forward"
+  }
+]

@@ -1,0 +1,53 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Arlene Garcia's Portfolio">
+	<section>
+		<picture>
+			<source srcset="/images/profile.jpg" type="image/jpeg" />
+			<img src="/images/profile.jpg" alt="Profile Picture" />
+		</picture>
+		<div>
+			<h1>Hi, I'm Arlene</h1>
+			<p>
+				Welcome to my portfolio website! I'm a passionate web developer and designer,
+				dedicated to creating engaging and user-friendly digital experiences. Explore my
+				projects, learn more about me, and feel free to reach out!
+			</p>
+			<a href="/about/" class="button">Learn more about me</a>
+			<a href="/contact/" class="button">Contact Me</a>
+		</div>
+	</section>
+	<section>
+		<h2>Featured Projects</h2>
+		<div>
+			<article class="project1-preview">
+				<img src="/images/project1.jpg" alt="Project 1 Screenshot" width="200" height="200" />
+				<h3>Personal Study Session Tracker</h3>
+				<p>This is a simple study session tracker that helps me keep track of my study time and focus.</p>
+				<a href="/projects/study-session-tracker/">View Project</a>
+			</article>
+			<article class="project2-preview">
+				<img src="/images/project2.png" alt="Project 2 Screenshot" width="200" height="200" />
+				<h3>Recipe Card Manager</h3>
+				<p>
+					I worked on a project team to create a recipe card manager that allows me to store and organize
+					my favorite recipes.
+				</p>
+				<a href="/projects/recipe-card-manager/">View Project</a>
+			</article>
+			<article class="project3-preview">
+				<img src="/images/project3.jpg" alt="Project 3 Screenshot" width="200" height="200" />
+				<h3>H&amp;M Recommendation System</h3>
+				<p>
+					I worked on a project team to create a recommendation system to predict what items users are
+					likely to purchase.
+				</p>
+				<a href="/projects/hm-recommendation-system/">View Project</a>
+			</article>
+		</div>
+		<a href="/projects/" class="button">View All Projects</a>
+		<a href="/project-explorer/" class="button">Explore Projects by Technology</a>
+	</section>
+</SiteLayout>

@@ -1,0 +1,51 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import projects from "../../data/projects.json";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<SiteLayout title={`${project.title} | Arlene Garcia`}>
+    <section>
+            <h1>{project.title}</h1>
+            <img src={project.image} alt={project.imageAlt} />
+            <p>{project.description}</p>
+
+            <h2> Technologies Used</h2>
+            <ul>
+                {project.technologies.map((technology) => <li>{technology}</li>)}
+            </ul>
+            <p><a href={project.github} target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+            <section aria-labelledby="repository-snapshot-heading">
+                <h2 id="repository-snapshot-heading">Live repository snapshot</h2>
+                <p>
+                    Check this project's current GitHub language, update date, stars, and open
+                    issues or pull requests.
+                </p>
+                <button id="toggle-snapshot-details" type="button" aria-controls="repository-snapshot" hidden>
+                    Show fewer metrics
+                </button>
+                <project-snapshot
+                    id="repository-snapshot"
+                    repository={project.repository}
+                    storage-key={`project-snapshot:${project.slug}`}
+                >
+                    <p data-snapshot-fallback>
+                        <span data-snapshot-fallback-message>
+                            Live metrics require JavaScript. You can still visit this project's
+                        </span>
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+                    </p>
+                </project-snapshot>
+            </section>
+            <p><a href="/projects/">Back to Projects</a></p>
+    </section>
+    <script src="/custom.js" defer is:inline></script>
+</SiteLayout>

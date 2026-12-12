@@ -1,51 +1,64 @@
-Question 1 — Visitor Task and Design Decisions
-Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+## Build and preview
 
-Who is your site for, and what is one task a visitor comes to do?
-Starting at your deployed homepage, which links and controls would the visitor use?
-Why did you place the Web Component where you did? How does it help with that task?
-Which files define the shared layout, page content, and component?
-What does the generator produce at build time? What happens in the browser when the visitor uses the component?
+Tested with Node.js v26.13.1. The project requires Node.js `>=22.23.4`.
 
-Question 2 — Testing and Failure Recovery
-Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+From the repository root run:
 
-Use your Part 3 checks to answer this question. Part 3 grades how the component works on your site. Part 4 grades how you explain that behavior and support it with evidence. On your deployed site, what did the visitor see when the request succeeded, when you blocked it, and when you unblocked it and retried? What could the visitor still read or navigate to with JavaScript disabled? Point to the code or markup that handles those cases. 
+```sh
+npm ci
+npm run build
+npm run preview
+```
 
-Question 3 — Technical Explanation
-Choose one option.
+Astro writes the static site to `dist/`. Open the local URL printed by the preview command. For development run `npm run dev`.
 
-A. Static Rendering
-Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+## Rebuild checks for Parts 1 and 2
 
-Choose one of your collection detail pages. When is its HTML generated, and what can a visitor read before JavaScript runs? Adapted from Front-end Developer Interview QuestionsLinks to an external site.
+- Shared layout: [src/layouts/SiteLayout.astro](./src/layouts/SiteLayout.astro) has header, navigation, footer, stylesheet, and theme script. [src/components/Footer.astro](./src/components/Footer.astro) has the footer. I tried changing the footer text, rebuilt, and then confirmed the change appeared on the homepage, About, Contact, projects index, and project detail output. To reproduce, edit shared text in either file, rebuild, and check `/`, `/about/`, `/contact/`, `/projects/`, and `/projects/study-session-tracker/`.
+- Generated projects: [src/data/projects.json](./src/data/projects.json) is the source for both [src/pages/projects.astro](./src/pages/projects.astro) and [src/pages/projects/[slug].astro](./src/pages/projects/%5Bslug%5D.astro). I temporarily added a project record to this JSON file alone, rebuilt, and confirmed its title appeared on `/projects/` and its `/projects/rebuild-check-entry/` detail page was generated; I then removed the test record and rebuilt. To reproduce, add a record with a unique `slug`, title, summary, description, image, image alt text, technologies, repository, and GitHub URL; rebuild; then check `/projects/` and `/projects/<slug>/`. The ordinary links work without JavaScript.
 
-B. Fetch and Error Handling
-Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+## Portfolio Walkthrough
 
-“Why didn't fetch() go to catch on 404?” Show where your component checks for an HTTP error and explain what the visitor would see. GreatFrontEnd — published REST API interview promptsLinks to an external site.
+1. My site is for tech recruiters to be able assess my projects and skills. One of the main tasks that a visitor comes do is view a project. From the homepage, a visitor would be able to use the View Project button to reach the project detail page. There they would be able to see a live snapshot of the github repo showing metrics of that project and when it was last updated. The placement of this Web Component helps recruiters view live information from the Github page without having to leave the website from the project page itself. The shared layout is in SiteLayout.astro, the page content is in projects.json, and the component logic and styles are in custom.js and styles.css. At build time, Astro generates static HTML for the homepage, projects index, and each project detail page. In the browser, the componenet fetches and validates the GitHub data and updates information without loading.
 
-C. Progressive Enhancement
-Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+2. On the local project page, the snapshot loaded the primary repository language, update date, stars, and open issues/pull requests. When I blocked the API request in the browser the widget showed an error, a Retry button and had a fallback to the Github repository link. After I unblocked the request and retried, pressing Retry loaded the data without reloading the page. When I disabled JavaScript the project description, navigation, Github link, and static fallback were still acessible. The project detail template has the fallback markup and the loading, error, and retry behavior is in custom.js.
 
-How do progressive enhancement and graceful degradation differ? Where does your site illustrate either approach? Adapted from Front-end Developer Interview Questions — public question bankLinks to an external site.
+3. Progressive enhancement starts with useful content and adds interactive features when JavaScript is available. Graceful degradation starts with a fully enhanced experience and provides a fallback when some features are unavailable. The project detail pages use progressive enhancement: Astro generates the project description, technologies, navigation, GitHub link, and a message explaining that live metrics need JavaScript. When JavaScript runs, custom.js fetches repository data and adds the interactive snapshot. If the request fails, an error and retry control appear while the repository link remains available. I verified the static fallback by blocking the site scripts in the local preview.
 
-D. Performance
-Expected Experience Level: Front-end developer (1–2 years) — propose a technical change, explain the tradeoffs, and describe how you’d test it.
+5. I shared this response-validation excerpt from [public/custom.js](./public/custom.js):
 
-“How would you optimize the loading time for this page?” Pick a page on your site. What would you measure first? What change might the result lead you to make, and how would you check whether it helped? EVA — Front-End Developer Recruitment TestLinks to an external site.
+```js
+if (!response.ok) {
+    throw new Error(`GitHub returned HTTP ${response.status}`);
+}
 
-Question 5 — Evaluate an AI Code Review
-Expected Experience Level: Junior front-end developer (0–1 year) — explain how your code works and show how you verified it.
+const data = await response.json();
+if (
+    !data ||
+    (data.language !== null && typeof data.language !== "string") ||
+    typeof data.updated_at !== "string" ||
+    Number.isNaN(Date.parse(data.updated_at)) ||
+    !Number.isInteger(data.stargazers_count) ||
+    data.stargazers_count < 0 ||
+    !Number.isInteger(data.open_issues_count) ||
+    data.open_issues_count < 0
+) {
+    throw new Error("GitHub returned incomplete repository details");
+}
+```
 
-“What actions have you personally taken on recent projects to increase maintainability of your code?”
+The AI noted that the status check and explicit field validation make expected data and failure causes easier to understand. It recommended putting response checks into a reusable `isValidRepository` function. It identified improved readability and maintaibility as benefits.
 
-Choose a short excerpt from your shared layout, collection template, or Web Component. Use an excerpt you’re comfortable sharing with the AI assistant and including in your submission. Give the assistant the excerpt and use this prompt:
+![AI code review response, first screenshot](./image-1.png)
 
-Review this code from my portfolio for maintainability. Suppose another developer needs to change or extend it next month. Identify one thing that already makes it easy to maintain and suggest one specific improvement. Explain the benefit, one tradeoff, and how I could verify that the behavior still works. Base your review on the code I shared, and tell me if you need more context.
+![AI code review response, second screenshot](./image-2.png)
 
-Take a readable screenshot of the AI’s response and include it in your README. Use more than one screenshot if needed to show the full response. Check that the screenshots contain only material you’re comfortable including in your submission. Then answer:
+I would revise the suggestion since The checks are currently used for one endpoint and are still understandable together adding a helper function may add unnecessary code for now. Before making that change, I would test valid data, missing or incorrect fields, an invalid date, negative counts, and a failed HTTP response. Valid data should render the metric, invalid data and HTTP errors should show the error and Retry button. I would also verify that retrying after restoring the connection displays valid metrics.
 
-What did the AI recommend? Point to the code in your repository that supports or contradicts its reasoning.
-Would you adopt, revise, or reject the suggestion? Why? What would you test before making the change?
-A written evaluation is enough. Your score reflects how well you check the recommendation against your code and explain your decision.
+## Extra credit — Project Explorer SPA
+
+The [Project Explorer page source](./src/pages/project-explorer.astro) generates the `/project-explorer/` route. Visitors can filter projects by technology and open a project detail view without a full page reload. The same project records from [src/data/projects.json](./src/data/projects.json) populate the explorer, and ordinary project links remain available if JavaScript is disabled.
+
+The submit handler in [public/project-explorer.js](./public/project-explorer.js) prevents the form's default navigation and sends a POST request with a Content-Type: application/json header and a JSON body shaped like {"inputs":{"technology":"Python"}} to the course validation endpoint. It checks the HTTP response, uses the returned inputs.technology to filter the project list, and updates the result view. history.pushState() stores filters and selected project slugs in the URL. popstate restores the appropriate view for Back and Forward, and reloading a shared query URL reconstructs the same view. Without `preventDefault()`, submitting the form would perform normal browser navigation instead of updating the SPA view in place.
+
+Local route: `/project-explorer/`. After deployment, replace this with the direct deployed URL, for example `https://your-site.example/project-explorer/`.
