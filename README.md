@@ -1,6 +1,6 @@
 ## Build and preview
 
-Tested with Node.js v26.13.1. The project requires Node.js `>=22.23.4`.
+Tested with Node.js v26.13.1. The project requires Node.js >=22.23.4.
 
 From the repository root run:
 
@@ -25,7 +25,7 @@ Astro writes the static site to `dist/`. Open the local URL printed by the previ
 
 3. Progressive enhancement starts with useful content and adds interactive features when JavaScript is available. Graceful degradation starts with a fully enhanced experience and provides a fallback when some features are unavailable. The project detail pages use progressive enhancement: Astro generates the project description, technologies, navigation, GitHub link, and a message explaining that live metrics need JavaScript. When JavaScript runs, custom.js fetches repository data and adds the interactive snapshot. If the request fails, an error and retry control appear while the repository link remains available. I verified the static fallback by blocking the site scripts in the local preview.
 
-5. I shared this response-validation excerpt from [public/custom.js](./public/custom.js):
+5. I shared this code excerpt from custom.js.
 
 ```js
 if (!response.ok) {
@@ -61,4 +61,4 @@ The [Project Explorer page source](./src/pages/project-explorer.astro) generates
 
 The submit handler in [public/project-explorer.js](./public/project-explorer.js) prevents the form's default navigation and sends a POST request with a Content-Type: application/json header and a JSON body shaped like {"inputs":{"technology":"Python"}} to the course validation endpoint. It checks the HTTP response, uses the returned inputs.technology to filter the project list, and updates the result view. history.pushState() stores filters and selected project slugs in the URL. popstate restores the appropriate view for Back and Forward, and reloading a shared query URL reconstructs the same view. Without `preventDefault()`, submitting the form would perform normal browser navigation instead of updating the SPA view in place.
 
-Local route: `/project-explorer/`. After deployment, replace this with the direct deployed URL, for example `https://your-site.example/project-explorer/`.
+[Link to SPA](https://arlene-hw6.netlify.app/project-explorer/`)
